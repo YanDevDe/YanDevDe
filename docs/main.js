@@ -56,6 +56,8 @@ function shade(k) {
 
 // One closed box per day; Crater cuts them all as one mesh.
 let whole;
+const times = [];
+const median = () => times.slice(-30).sort((a, b) => a - b)[15];
 function build() {
   const all = data.days.map(([date, count]) => ({ date: new Date(`${date}T00:00:00Z`), count }));
   const first = all[0].date.getTime() - all[0].date.getUTCDay() * 864e5;
@@ -90,8 +92,8 @@ function cut() {
   if (cutter) {
     const start = performance.now();
     tris = cutter.cut(ball.position.x, ball.position.y, ball.position.z);
-    const ms = performance.now() - start;
-    cut.ms = cut.ms ? cut.ms * 0.9 + ms * 0.1 : ms;
+    times.push(performance.now() - start);
+    if (times.length > 60) times.shift();
     p = cutter.positions();
     from = cutter.fromBall();
   } else {
@@ -266,9 +268,9 @@ renderer.setAnimationLoop((now) => {
   before = now;
   if (auto) { clock += dt; place(); cut(); }
   controls.update();
-  if (cutter && now - told > 400) {
+  if (times.length >= 60 && now - told > 400) {
     told = now;
-    $('#speed').textContent = `${number(tris)} triangles, cut in ${cut.ms.toFixed(1)} ms by `;
+    $('#speed').textContent = `${number(tris)} triangles, cut in ${median().toFixed(1)} ms by `;
   }
   if (!dirty) return;
   dirty = false;
