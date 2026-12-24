@@ -33,7 +33,7 @@ const THEMES = {
 const GAP = 16;
 const svg = (t, w, h, right, below, label, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w + right}" height="${h + below}" viewBox="0 0 ${w + right} ${h + below}" role="img" aria-label="${esc(label)}">
 <style>@font-face{font-family:G;src:url(data:font/woff2;base64,${font});font-weight:100 900}
-text{font-family:G,system-ui,sans-serif;fill:${t.ink}}.s{fill:${t.soft}}.o{fill:#ff8014}
+text{font-family:G,system-ui,sans-serif;fill:${t.ink}}.s{fill:${t.soft}}
 .b{animation:drop .7s cubic-bezier(.2,.9,.3,1) backwards}@keyframes drop{from{transform:translateY(-46px);opacity:0}}
 .g{opacity:0;animation:glint 7s ease-in-out infinite}@keyframes glint{0%,14%,100%{opacity:0}6%{opacity:.5}}
 @media (prefers-reduced-motion:reduce){.b,.g{animation:none}}</style>
@@ -42,10 +42,13 @@ ${body}
 </svg>
 `;
 
-const project = (t, name, lines, foot, right = GAP) => svg(t, 264, 164, right, GAP, `${name}: ${lines.join(' ')} ${foot}`,
-  `<text x="20" y="42" font-size="24" font-weight="620">${name}</text>
-${lines.map((l, i) => `<text x="20" y="${70 + i * 21}" font-size="14.5" class="s">${esc(l)}</text>`).join('\n')}
-<text x="20" y="142" font-size="14.5" font-weight="520">${esc(foot).replace('★', '<tspan class="o">★</tspan>')}</text>`);
+const icon = (name) => `data:image/png;base64,${readFileSync(at(`scripts/icons/${name}.png`)).toString('base64')}`;
+const MARKS = { '★': '#ff8014', '●': '#e5ae32', '◍': '#a9b0b8' };
+const project = (t, img, name, lines, foot) => svg(t, 396, 172, GAP, GAP, `${name}: ${lines.join(' ')} ${foot.replace(/[★●◍] ?/g, '')}`,
+  `<image x="20" y="20" width="44" height="44" href="${icon(img)}"/>
+<text x="78" y="50" font-size="24" font-weight="620" letter-spacing="-.3">${esc(name)}</text>
+${lines.map((l, i) => `<text x="20" y="${92 + i * 21}" font-size="15" class="s">${esc(l)}</text>`).join('\n')}
+<text x="20" y="150" font-size="13.5" font-weight="520">${esc(foot).replace(/[★●◍]/g, (c) => `<tspan fill="${MARKS[c]}">${c === '◍' ? '●' : c}</tspan>`)}</text>`);
 
 const mix = (a, b, k) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
 const ramp = (stops, k) => {
@@ -56,7 +59,7 @@ const ramp = (stops, k) => {
 // One block per day: weeks run to the right, weekdays to the front. Heights
 // are compressed (power 0.45), or a single busy day would flatten the rest.
 const activity = (t) => {
-  const W = 824, H = 320, U = [25.4, -4.4], V = [12.5, 8.6], X = 26, Y = 236, TALL = 104, FILL = 0.84;
+  const W = 808, H = 320, U = [24.8, -4.4], V = [12.5, 8.6], X = 26, Y = 236, TALL = 104, FILL = 0.84;
   const top = Math.max(1, ...weeks.flatMap((w) => w.contributionDays.map((d) => d.contributionCount)));
   const at2 = (c, r, h) => `${(X + c * U[0] + r * V[0]).toFixed(1)},${(Y + c * U[1] + r * V[1] - h).toFixed(1)}`;
   const face = (points, fill, more = '') => `<polygon points="${points.join(' ')}" fill="${fill}"${more}/>`;
@@ -70,17 +73,18 @@ const activity = (t) => {
     }
   }
   const total = num(calendar.totalContributions);
-  return svg(t, W, H, 0, 0, `${total} contributions in the last year. Below, the last 26 weeks with one block per day.`, `<text x="24" y="58" font-size="42" font-weight="640" letter-spacing="-1">${total}</text>
+  return svg(t, W, H, GAP, 0, `${total} contributions in the last year. Below, the last 26 weeks with one block per day.`, `<text x="24" y="58" font-size="42" font-weight="640" letter-spacing="-1">${total}</text>
 <text x="24" y="84" font-size="15" class="s">contributions in the last year</text>
-<text x="800" y="296" font-size="14" class="s" text-anchor="end">last 26 weeks, one block per day</text>
+<text x="784" y="296" font-size="14" class="s" text-anchor="end">last 26 weeks, one block per day</text>
 ${blocks.join('\n')}`);
 };
 
 const files = {};
 for (const [name, t] of Object.entries(THEMES)) {
-  files[`assets/crater-${name}.svg`] = project(t, 'Crater', ['Cuts 2.7 million triangles', 'in 13 milliseconds'], `★ ${num(repo.stargazers_count)} · v${crate.crate.max_stable_version} · ${num(crate.crate.downloads)} downloads`);
-  files[`assets/uverse-${name}.svg`] = project(t, 'Uverse', ['A browser-first game engine', 'that also exports natively'], 'uverse.dev');
-  files[`assets/pollenly-${name}.svg`] = project(t, 'Pollenly', ['Organic growth on X,', 'Instagram and Bluesky'], 'pollenly.io', 0);
+  files[`assets/uverse-${name}.svg`] = project(t, 'uverse', 'Uverse', ['A game engine that runs in your browser', 'and exports native apps'], 'uverse.dev');
+  files[`assets/sociedade-canina-${name}.svg`] = project(t, 'sociedade', 'Sociedade Canina', ['The online store of a Brazilian dog-food', 'brand, built end to end'], '● Gold, LAD Awards   ◍ Silver, Brasil Design Award'.replace('   ', '\u2003'));
+  files[`assets/crater-${name}.svg`] = project(t, `crater-${name}`, 'Crater', ['Open-source geometry engine. Cuts 2.7 million', 'triangles in 13 milliseconds'], `★ ${num(repo.stargazers_count)} · v${crate.crate.max_stable_version} · ${num(crate.crate.downloads)} downloads`);
+  files[`assets/pollenly-${name}.svg`] = project(t, 'pollenly', 'Pollenly', ['Organic growth on X, Instagram and', 'Bluesky: web app and browser extension'], 'pollenly.io');
   files[`assets/activity-${name}.svg`] = activity(t);
 }
 const date = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
