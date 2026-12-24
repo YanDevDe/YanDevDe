@@ -11,7 +11,7 @@ const json = async (url, init) => {
   if (!r.ok) throw new Error(`${url} answered ${r.status}`);
   return r.json();
 };
-const query = `{user(login:"${USER}"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount weekday}}}}}}`;
+const query = `{user(login:"${USER}"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount weekday}}}}}}`;
 const [profile, repo, releases, crate] = await Promise.all([
   json('https://api.github.com/graphql', { method: 'POST', headers, body: JSON.stringify({ query }) }),
   json(`https://api.github.com/repos/${REPO}`, { headers }),
@@ -75,7 +75,7 @@ const activity = (t) => {
   const total = num(calendar.totalContributions);
   return svg(t, W, H, GAP, 0, `${total} contributions in the last year. Below, the last 26 weeks with one block per day.`, `<text x="24" y="58" font-size="42" font-weight="640" letter-spacing="-1">${total}</text>
 <text x="24" y="84" font-size="15" class="s">contributions in the last year</text>
-<text x="784" y="296" font-size="14" class="s" text-anchor="end">last 26 weeks, one block per day</text>
+<text x="784" y="296" font-size="14" class="s" text-anchor="end">last 26 weeks, one block per day. Click to play with it</text>
 ${blocks.join('\n')}`);
 };
 
@@ -93,5 +93,6 @@ const readme = readFileSync(at('README.md'), 'utf8');
 const next = readme.replace(/(<!-- latest:start -->\n)[\s\S]*?(<!-- latest:end -->)/, (_, a, b) => `${a}${latest}\n${b}`);
 if (!next.includes(latest)) throw new Error('README.md has no latest:start / latest:end markers');
 files['README.md'] = next;
+files['docs/data.json'] = JSON.stringify({ total: calendar.totalContributions, days: calendar.weeks.flatMap((w) => w.contributionDays.map((d) => [d.date, d.contributionCount])) }) + '\n';
 for (const [path, text] of Object.entries(files)) writeFileSync(at(path), text);
 console.log(`${num(calendar.totalContributions)} contributions, ${repo.stargazers_count} stars, ${crate.crate.downloads} downloads`);

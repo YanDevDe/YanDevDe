@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YanDev's contribution skyline</title>
+<meta name="description" content="A year of GitHub contributions as a 3D skyline. Turn it, look up a day, and cut into it with Crater.">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff8014' d='M4 18h7v10H4zM12.500 10h7v18h-7zM21 4h7v24h-7z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<canvas id="view" aria-label="GitHub contributions as a 3D skyline, one block per day"></canvas>
+<header>
+  <a class="back" href="https://github.com/YanDevDe">YanDev on GitHub</a>
+  <h1 id="total">&nbsp;</h1>
+  <p>contributions in the last year</p>
+</header>
+<div class="controls">
+  <div role="group" aria-label="Range"><button data-weeks="26" aria-pressed="true">26 weeks</button><button data-weeks="53" aria-pressed="false">1 year</button></div>
+  <button id="roll" aria-pressed="false" hidden>Move the ball</button>
+</div>
+<div id="months" aria-hidden="true"></div>
+<div id="tip" role="status" hidden><b></b><span></span></div>
+<footer>
+  <p id="hint">Drag to turn, scroll to zoom. Point at a block to see its day.</p>
+  <p><span id="speed"></span><a href="https://crater.uverse.dev">Crater</a>, my open-source geometry engine</p>
+</footer>
+<noscript><p class="fail">This page needs JavaScript.</p></noscript>
+<script type="module" src="main.js"></script>
+</html>

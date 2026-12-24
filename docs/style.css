@@ -1,0 +1,24 @@
+@font-face{font-family:Geologica;src:url(vendor/geologica.woff2);font-weight:100 900}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1117);--ink:light-dark(#0a0a0a,#fff);--soft:light-dark(#5e5e5e,#9a9a9a);--line:light-dark(#d6d6d6,#2f343b);--card:light-dark(#fafafa,#12161c)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 Geologica,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas.hold{cursor:grabbing}canvas.ball{cursor:move}
+header,footer{position:fixed;left:0;right:0;padding:24px 28px;pointer-events:none}
+header{top:0}footer{bottom:0;display:flex;justify-content:space-between;gap:8px 32px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+a,button{pointer-events:auto}
+h1{font-size:clamp(36px,6vw,60px);font-weight:640;letter-spacing:-.03em;line-height:1.1;margin-top:10px}
+header p,.back{color:var(--soft)}
+a{color:inherit;text-underline-offset:3px}a:hover{color:#ff8014}
+.controls{position:fixed;top:24px;right:28px;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.controls div{display:flex}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 13px;cursor:pointer}
+.controls div button:first-child{border-radius:8px 0 0 8px}.controls div button:last-child{border-radius:0 8px 8px 0;border-left:0}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid #ff8014;outline-offset:2px}
+#months span{position:fixed;left:0;top:0;font-size:13px;color:var(--soft);pointer-events:none;white-space:nowrap}
+#tip{position:fixed;left:0;top:0;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;box-shadow:0 6px 24px #0003;white-space:nowrap;font-size:14px}
+#tip b{display:block;font-weight:620;font-size:16px}#tip span{color:var(--soft)}
+.fail{position:fixed;inset:45% 24px auto;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:640px){header,footer{padding:18px}.controls{top:auto;bottom:112px;right:18px;left:18px;justify-content:flex-start}footer{font-size:13px}}
