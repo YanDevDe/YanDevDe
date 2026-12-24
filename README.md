@@ -2,6 +2,8 @@
 
 Hi, I'm Yan, a full-stack developer from Germany, living in Buenos Aires. I take products from the first idea to production, mostly with TypeScript, React, Nuxt, Node.js and Rust.
 
+**Open to senior full-stack roles**, remote or in Buenos Aires. [Message me on LinkedIn](https://www.linkedin.com/in/yan-huelsebusch).
+
 **Award-winning:** I built the online store of [Sociedade Canina](https://sociedadecanina.com.br), which won Gold at the Latin American Design Awards 2025 and Silver at the Brasil Design Award 2025 (design by Petrikór).
 
 **Fast:** [Crater](https://crater.uverse.dev), my open-source geometry engine, cuts a mesh of 2.7 million triangles in 13 milliseconds, 4 times faster than any other library I tested ([see the comparison](https://crater.uverse.dev/#compare)). It also cuts the cat above, anew in every frame. The cat is made of clay, so no cats were harmed.
@@ -17,4 +19,4 @@ Hi, I'm Yan, a full-stack developer from Germany, living in Buenos Aires. I take
 
 ### Say hi
 
-[Uverse](https://uverse.dev) · [Crater](https://crater.uverse.dev) · [Discord](https://discord.gg/Rgt3SFs5nD) · [X](https://x.com/YanDevDe)
+[LinkedIn](https://www.linkedin.com/in/yan-huelsebusch) · [Uverse](https://uverse.dev) · [Crater](https://crater.uverse.dev) · [Discord](https://discord.gg/Rgt3SFs5nD) · [X](https://x.com/YanDevDe)
