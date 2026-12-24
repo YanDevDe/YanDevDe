@@ -4,13 +4,7 @@ Hi, I'm Yan. I build [Uverse](https://uverse.dev), a game engine that runs in yo
 
 **Crater is fast.** It cuts a mesh of 2.7 million triangles in 13 milliseconds, 4 times faster than any other library I tested ([see the comparison](https://crater.uverse.dev/#compare)). The cat above is cut by Crater too, a new cut in every frame. It is made of clay, so no cats were harmed.
 
-<p>
-<a href="https://github.com/UverseLabs/crater"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/crater-dark.svg"><img src="assets/crater-light.svg" width="272" alt="Crater: cuts 2.7 million triangles in 13 milliseconds"></picture></a>
-<a href="https://uverse.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/uverse-dark.svg"><img src="assets/uverse-light.svg" width="272" alt="Uverse: a browser-first game engine"></picture></a>
-<a href="https://pollenly.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pollenly-dark.svg"><img src="assets/pollenly-light.svg" width="272" alt="Pollenly: organic growth on social media"></picture></a>
-</p>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" width="824" alt="Contributions in the last year, with a bar for each of the last 26 weeks"></picture>
+<p><a href="https://github.com/UverseLabs/crater"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/crater-dark.svg"><img src="assets/crater-light.svg" width="280" align="top" alt="Crater: cuts 2.7 million triangles in 13 milliseconds"></picture></a><a href="https://uverse.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/uverse-dark.svg"><img src="assets/uverse-light.svg" width="280" align="top" alt="Uverse: a browser-first game engine"></picture></a><a href="https://pollenly.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pollenly-dark.svg"><img src="assets/pollenly-light.svg" width="264" align="top" alt="Pollenly: organic growth on social media"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" width="824" align="top" alt="Contributions in the last year, as a skyline with one block per day"></picture></p>
 
 ### Latest
 
