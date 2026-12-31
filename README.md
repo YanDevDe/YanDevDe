@@ -13,9 +13,9 @@ Hi, I'm Yan, a full-stack developer from Germany, living in Buenos Aires. I take
 ### Latest
 
 <!-- latest:start -->
+- [Crater 1.2.0 for Rust, Python and C#](https://github.com/UverseLabs/crater/releases/tag/v1.2.0), 30 December 2026
 - [Crater 1.1.1, now for Python too](https://github.com/UverseLabs/crater/releases/tag/v1.1.1), 30 December 2026
-- [Crater for JavaScript and three.js 1.3.0](https://github.com/UverseLabs/crater/releases/tag/js-v1.3.0), 30 December 2026
-- [Crater 1.1.0](https://github.com/UverseLabs/crater/releases/tag/v1.1.0), 29 December 2026
+- [Crater for JavaScript and three.js 1.3.1](https://github.com/UverseLabs/crater/releases/tag/js-v1.3.1), 30 December 2026
 <!-- latest:end -->
 
 ### Say hi
